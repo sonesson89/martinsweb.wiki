@@ -6,6 +6,7 @@
 
 - [Art section](https://github.com/ToWelie89/martinsweb/wiki/Art-section)
 Technical information regarding my art gallery section
+- [Blog section](https://github.com/ToWelie89/martinsweb/wiki/Integrated-blog)
 
 ##Other
 
