@@ -1,4 +1,4 @@
-Martin Sonesson
+Martin Sonesson | sonesson8909@hotmail.com
 
 - [Portfolio](http://www.martinsonesson.se)
 - [LinkedIn](http://se.linkedin.com/pub/martin-sonesson/47/b65/200)
