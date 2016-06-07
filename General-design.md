@@ -3,52 +3,74 @@
 ## Folder structure
 
 ```
-|-- assets
-|   |-- build
-|   `-- img
-|-- css
-|   `-- less
-|       |-- buttons
-|       |-- default
-|       |-- fonts
-|       |-- mainContent
-|       |-- mainMenuLinks
-|       |-- spinnerBox
-|       |-- startPageTypography
-|       |-- subMenuLinks
-|       |-- table
-|       `-- topBar
-|-- documents
-|-- fonts
-|   |-- proximanova-black
-|   |-- proximanova-bold
-|   |-- proximanova-regular
-|   |-- proximanova-regularitalics
-|   `-- proximanova-semibold
-|-- includes
-|   |-- build
-|   `-- projects
-|-- js
-|   |-- angular
-|   |   |-- config
-|   |   |-- controllers
-|   |   `-- services
-|   `-- libs
-|       `-- photoswipe
-|           `-- default-skin
-|-- json
-|-- miscFiles
-|-- model
-`-- views
-    `-- build
+├── artwork
+├── assets
+│   ├── build
+│   └── img
+├── css
+│   ├── cssLibs
+│   └── less
+│       ├── blog
+│       ├── buttons
+│       ├── default
+│       ├── fonts
+│       ├── mainContent
+│       ├── mainMenuLinks
+│       ├── spinnerBox
+│       ├── startPageTypography
+│       ├── subMenuLinks
+│       ├── table
+│       └── topBar
+├── docs
+│   ├── fonts
+│   ├── img
+│   ├── scripts
+│   │   └── prettify
+│   └── styles
+├── documents
+├── fonts
+│   ├── proximanova-black
+│   ├── proximanova-bold
+│   ├── proximanova-regular
+│   ├── proximanova-regularitalics
+│   └── proximanova-semibold
+├── includes
+│   ├── build
+│   └── projects
+├── js
+│   ├── angular
+│   │   ├── config
+│   │   ├── controllers
+│   │   ├── directives
+│   │   └── services
+│   └── libs
+│       └── photoswipe
+│           └── default-skin
+├── jsdocTemplate
+│   ├── static
+│   │   ├── fonts
+│   │   ├── img
+│   │   ├── scripts
+│   │   │   └── prettify
+│   │   └── styles
+│   └── tmpl
+├── json
+├── miscFiles
+├── model
+└── views
+    └── build
 ``` 
 
+##### artwork
+Images and videos used for the art gallery section
 ##### assets/build
 Folder for built assets like js-files and revisioned images
 ##### assets/img
 Folder for the original imags
 ##### css/less
 All less files are stored here
+##### docs
+This is the javascript documentation page, the contents of ./docs is generated using a Grunt plugin
 ##### documents
 Documents that can be downloaded from the site
 ##### includes
@@ -59,6 +81,8 @@ Fonts used on the site
 All the angular files. Config, controllers and services
 ##### js/libs
 Javascript libraries used on the site
+##### jsdocTemplate
+The custom template used for the jsdoc
 ##### json
 Json-files used for stuff like configuration
 ##### miscFiles
