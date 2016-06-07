@@ -117,6 +117,12 @@ Here are all the tasks that are used when running the "grunt" command for buildi
 - **less** This compiles css files from the less files
 - **filerev_replace** This modifies all references for the revisioned files where they are referenced. For instance in this example any reference to bg.png becomes instead a reference to bg.195af249.png
 - **replace:inline** This inlines css files so that in the built head.php file instead of having references to the css-files the contents of these files are inlined inside style-tags. This is done for perfomance reasons.
+- **jsdoc** Generates an updated jsdoc
+
+Here are all the tasks that are used when running the "test" command.
+
+- **jshint** Tests the syntax of the js-files
+- **jsonlint** Test and validates json-files
 
 ## Caching
 
