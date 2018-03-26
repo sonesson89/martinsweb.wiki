@@ -3,24 +3,32 @@
 ## Folder structure
 
 ```
-├── artwork
 ├── assets
-│   ├── build
-│   └── img
+│   ├── artwork
+│   ├── projectThumbnails
+│   ├── risk_screenshots
+│   ├── svg
+├── build
 ├── css
 │   ├── cssLibs
 │   └── less
+│       ├── artGallery
+│       ├── bio
 │       ├── blog
 │       ├── buttons
 │       ├── default
 │       ├── fonts
 │       ├── mainContent
 │       ├── mainMenuLinks
+│       ├── modal
+│       ├── projectCarousel
+│       ├── projects
 │       ├── spinnerBox
 │       ├── startPageTypography
 │       ├── subMenuLinks
 │       ├── table
 │       └── topBar
+│       └── videoGallery
 ├── docs
 │   ├── fonts
 │   ├── img
@@ -29,6 +37,7 @@
 │   └── styles
 ├── documents
 ├── fonts
+│   ├── mfizz
 │   ├── proximanova-black
 │   ├── proximanova-bold
 │   ├── proximanova-regular
@@ -36,13 +45,14 @@
 │   └── proximanova-semibold
 ├── includes
 │   ├── build
-│   └── projects
 ├── js
 │   ├── angular
-│   │   ├── config
 │   │   ├── controllers
 │   │   ├── directives
+│   │   ├── filters
 │   │   └── services
+│   ├── configFiles
+│   ├── helpers
 │   └── libs
 │       └── photoswipe
 │           └── default-skin
@@ -54,7 +64,6 @@
 │   │   │   └── prettify
 │   │   └── styles
 │   └── tmpl
-├── json
 ├── miscFiles
 ├── model
 └── views
@@ -113,18 +122,24 @@ Here are all the tasks that are used when running the "grunt" command for buildi
 - **clean** First of all a clean is performed. Any previously built files are removed.
 - **copy** Files that will need to be modified in the later task steps will first be copied to their correspodning build-folder. This way the original files are not modified.
 - **uglify** This minifies and uglifies specified js-files and puts them in the assets/build folder
+- **browserify** This transpiles the ES2015 code using Babel to make it backwards compatible
 - **filerev** This uses the Grunt task filerev for revisioning files with a hash that is generated. For instance bg.png becomes bg.195af249.png. All images and some of the js-files are modified this way. This is useful for caching files which is explained below
 - **less** This compiles css files from the less files
 - **filerev_replace** This modifies all references for the revisioned files where they are referenced. For instance in this example any reference to bg.png becomes instead a reference to bg.195af249.png
 - **replace:inline** This inlines css files so that in the built head.php file instead of having references to the css-files the contents of these files are inlined inside style-tags. This is done for perfomance reasons.
 - **jsdoc** Generates an updated jsdoc
+- **notify** Notifies the user that the build is done
 
 Here are all the tasks that are used when running the "test" command.
 
-- **jshint** Tests the syntax of the js-files
-- **jsonlint** Test and validates json-files
+- **clean** First of all a clean is performed. Any previously built files are removed.
+- **browserify** Transpiles the ES2015 code using Babel. Unfortunately this has to be done because the karma tests doesn't seem to work with the ES2015 code, so I transpile and then test the transpiled code
+- **jsonlint** Performs a format validation on all JSON-files
+- **eslint** Lints all JS-files
+- **karma** Runs unit tests
 
 ## Caching
 
 As explained above a lot of assets like the main js-file (martins-web.min.js) and all image files are revisioned using Grunt-filerev and used. This adds a hash to the filename of the generated file. If the file is modified somehow then the hash will also change whenever the task is run again. The reason for this is that it allows me to cache files on my server for a long time which improves the performance of the site. If the files are then changed then the hash is also changed which is interpreted as a completely new file which means that the hardcaching does not prevent loading of new content.
 
+For a more detailed description about how I am using server caching of static files together with plugins like "filerev" please read [this blog post that I wrote](https://martinsonesson.wordpress.com/2016/07/12/speed-up-your-website/)
