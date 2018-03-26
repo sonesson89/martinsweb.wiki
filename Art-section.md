@@ -1,5 +1,7 @@
 ## Explanation
 
+**The information below is no longer current. Due to a change to Instagrams open API I am no longer able to rely on it fetch images from there by the method described below. From now on Instagram only allows certain users full access to all API features.**
+
 The [art section](http://www.martinsonesson.se/#/art) on my website takes pictures from my Instagram and creates a gallery. Therefore I do not host any of the images myself but I fetch them via Instagrams API. All of my artwork that I have uploaded on Instagram have the hashtag [#martinsonesson](https://www.instagram.com/explore/tags/martinsonesson/). The art section simply fetches all content with this hashtag and creates a gallery out of them. This way I don't have to manually add any new artwork I upload to Instagram to this site as well, it works automatically.
 
 Obviously a potential (but not so likely) problem with this current solution is that if another person also uploads an image to instagram with this hashtag it will be featured in this art gallery as well. An easy fix to this problem however would be to not only filter on hashtag but also on username.
